@@ -1,0 +1,9 @@
+RewriteEngine on
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^/]+)$ index.php?page=$1 [QSA]
+
+# Le fichier .env ne doit jamais être lisible depuis le navigateur
+<Files ".env">
+    Require all denied
+</Files>
