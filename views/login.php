@@ -3,6 +3,17 @@
 <section class="mx-auto flex w-full max-w-[448px] flex-col gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
     <h1 class="text-[28.2px] leading-9 font-semibold text-slate-900">Connexion</h1>
 
+    <!-- Message de succès (gardé en session après une redirection) -->
+    <?php if(isset($_SESSION['message'])): ?>
+        <div class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-[15px] leading-6 text-sky-900 drop-shadow-sm" role="status"><?php echo $_SESSION['message']; ?></div>
+        <?php unset($_SESSION['message']); ?>
+    <?php endif; ?>
+
+    <!-- Message d'erreur du formulaire -->
+    <?php if(!empty($error)): ?>
+        <div class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-[15px] leading-6 text-rose-800 drop-shadow-sm" role="alert"><?php echo $error; ?></div>
+    <?php endif; ?>
+
     <form method="post" action="<?php echo $base; ?>/login" class="flex flex-col gap-5">
         <div class="flex flex-col gap-2">
             <label for="email" class="text-[13.6px] text-slate-700">Adresse e-mail</label>
