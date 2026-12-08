@@ -1,4 +1,4 @@
-<?php require 'src/views/header.php'; ?>
+<?php require 'views/header.php'; ?>
 
 <div class="flex flex-col gap-1">
     <h1 class="text-[28px] leading-9 font-semibold text-slate-900">Nouvelle musique</h1>
@@ -50,4 +50,4 @@
     </div>
 </form>
 
-<?php require 'src/views/footer.php'; ?>
+<?php require 'views/footer.php'; ?>

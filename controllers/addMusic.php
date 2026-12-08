@@ -1,5 +1,5 @@
 <?php
-require 'src/models/musicModel.php';
+require 'models/musicModel.php';
 
 if (!isset($_SESSION['user'])) {
     header('Location: ' . $base . '/login');
@@ -47,4 +47,4 @@ if (isset($_POST['titre'])) {
     }
 }
 
-require 'src/views/addMusic.php';
+require 'views/addMusic.php';

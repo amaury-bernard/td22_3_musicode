@@ -7,7 +7,10 @@ $dotenv->load();
 
 session_start();
 
-require 'src/models/connexion.php';
+require 'models/connexion.php';
+
+//temporaire, le login marche juste pas encore 
+$_SESSION['user'] = 1;
 
 $base = '/td22_3_musicode';
 
@@ -19,13 +22,13 @@ if(isset($_GET['page']) && !empty($_GET['page'])){
 
 if($page == 'login'){
     $title = 'Connexion';
-    require 'src/views/login.php';
+    require 'views/login.php';
 }elseif($page == 'register'){
     $title = 'Inscription';
-    require 'src/views/register.php';
+    require 'views/register.php';
 }elseif($page == 'add-music'){
     $title = 'Nouvelle musique';
-    require 'src/controllers/addMusic.php';
+    require 'controllers/addMusic.php';
 }else{
     http_response_code(404);
     echo 'Page introuvable';

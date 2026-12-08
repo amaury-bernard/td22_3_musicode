@@ -1,4 +1,4 @@
-<?php require 'src/views/header.php'; ?>
+<?php require 'views/header.php'; ?>
 
 <section class="mx-auto flex w-full max-w-[448px] flex-col gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
     <h1 class="text-[28.2px] leading-9 font-semibold text-slate-900">Connexion</h1>
@@ -20,4 +20,4 @@
     <p class="text-[13.9px] text-slate-500">Pas encore de compte ? <a href="<?php echo $base; ?>/register" class="text-sky-600 hover:underline">Créer un compte</a>.</p>
 </section>
 
-<?php require 'src/views/footer.php'; ?>
+<?php require 'views/footer.php'; ?>
