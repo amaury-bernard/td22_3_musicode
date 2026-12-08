@@ -15,10 +15,10 @@ if(isset($_GET['page']) && !empty($_GET['page'])){
 
 if($page == 'login'){
     $title = 'Connexion';
-    require 'src/views/login.php';
+    require 'views/login.php';
 }elseif($page == 'register'){
     $title = 'Inscription';
-    require 'src/views/register.php';
+    require 'views/register.php';
 }else{
     http_response_code(404);
     echo 'Page introuvable';
