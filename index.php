@@ -22,6 +22,10 @@ if($page == 'login'){
     require 'controllers/login.php';
 }elseif($page == 'register'){
     require 'controllers/register.php';
+}elseif($page == 'logout'){
+    require 'controllers/logout.php';
+}elseif($page == 'musics'){
+    require 'controllers/musics.php';
 }else{
     http_response_code(404);
     echo 'Page introuvable';

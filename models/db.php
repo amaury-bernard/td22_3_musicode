@@ -1,8 +1,12 @@
 <?php
-
-function db(){
-    $dsn = 'mysql:dbname='.$_ENV['BDD_NAME'].';host='.$_ENV['BDD_HOST'].';charset=utf8mb4';
+function getBdd()
+{
+    $host = $_ENV['BDD_HOST'];
+    $dbname = $_ENV['BDD_NAME'];
     $user = $_ENV['BDD_USER'];
     $password = $_ENV['BDD_PASSWORD'];
-    return new PDO($dsn, $user, $password);
+
+    $bdd = new PDO('mysql:host=' . $host . ';dbname=' . $dbname . ';charset=utf8', $user, $password);
+
+    return $bdd;
 }
