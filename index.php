@@ -5,7 +5,7 @@ require 'vendor/autoload.php';
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->load();
 
-$base = '/td22_3_musicode';
+$base = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
 if(isset($_GET['page']) && !empty($_GET['page'])){
     $page = $_GET['page'];
