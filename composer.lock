@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0ccb16fe9da5c5275a31abf3f1321deb",
+    "content-hash": "d5f7f25b83582fd74a4bfb3e697cc92b",
     "packages": [
         {
             "name": "graham-campbell/result-type",
