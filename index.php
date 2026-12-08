@@ -1,7 +1,5 @@
 <?php
 
-session_start();
-
 require 'vendor/autoload.php';
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
@@ -11,13 +9,9 @@ session_start();
 
 require 'models/connexion.php';
 
-//temporaire, le login marche juste pas encore 
-$_SESSION['user'] = 1;
-
 $base = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
-// Connexion à la base (fonction db())
-require 'models/db.php';
+require 'models/connexion.php';
 
 if(isset($_GET['page']) && !empty($_GET['page'])){
     $page = $_GET['page'];
@@ -26,10 +20,20 @@ if(isset($_GET['page']) && !empty($_GET['page'])){
 }
 
 if($page == 'login'){
+    $title = "Connexion";
     require 'controllers/login.php';
 }elseif($page == 'register'){
-    $title = 'Inscription';
-    require 'views/register.php';
+    $title = "Inscription";
+    require 'controllers/register.php';
+}elseif($page == 'logout'){
+    $title = "Connexion";
+    require 'controllers/logout.php';
+}elseif($page == 'musics'){
+    $title = "Catalogue";
+    require 'controllers/musics.php';
+}elseif($page == 'add-music'){
+    $title = "Nouvelle musique";
+    require 'controllers/addMusic.php';
 }else{
     http_response_code(404);
     echo 'Page introuvable';
