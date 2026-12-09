@@ -29,6 +29,9 @@ if($page == 'login'){
 }elseif($page == 'musics'){
     $title = "Catalogue";
     require 'controllers/musics.php';
+}elseif($page == 'library'){
+    $title = "Ma bibliothèque";
+    require 'controllers/library.php';
 }elseif($page == 'add-music'){
     $title = "Nouvelle musique";
     require 'controllers/addMusic.php';
