@@ -5,8 +5,8 @@ require 'models/utilisateur.php';
 $error = '';
 
 if(!empty($_POST)){
-    $nom = htmlspecialchars(trim($_POST['nom']));
-    $email = htmlspecialchars(trim($_POST['email']));
+    $nom = trim($_POST['nom']);
+    $email = trim($_POST['email']);
     $mot_de_passe = $_POST['mot_de_passe'];
     $confirmation = $_POST['confirmation'];
 

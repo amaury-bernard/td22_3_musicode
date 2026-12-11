@@ -1,12 +1,12 @@
 <?php require 'views/header.php'; ?>
 
-<!-- Titre de page (simple) -->
+<!-- titre de page -->
 <div class="flex flex-col gap-1">
     <h1 class="text-[28px] leading-9 font-semibold text-slate-900">Ma bibliothèque</h1>
     <p class="text-[15px] leading-6 text-slate-500">Gérez vos morceaux préférés et ajustez vos notes.</p>
 </div>
 
-<!-- Alerte (message flash) -->
+<!-- alerte -->
 <?php if(isset($_SESSION['message'])): ?>
     <div class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-[15px] leading-6 text-sky-900 drop-shadow-sm" role="status"><?php echo htmlspecialchars($_SESSION['message']); ?></div>
     <?php unset($_SESSION['message']); ?>
@@ -14,7 +14,7 @@
 
 <?php if(empty($musics)): ?>
 
-    <!-- État vide -->
+    <!-- etat vide -->
     <p class="text-[15px] leading-6 text-slate-500">Votre bibliothèque est vide. <a href="<?php echo $base; ?>/musics" class="text-[13.7px] text-sky-600 hover:underline">Parcourir le catalogue</a></p>
 
 <?php else: ?>
@@ -23,7 +23,7 @@
 
         <?php foreach($musics as $music): ?>
 
-            <!-- Carte bibliothèque -->
+            <!-- carte bibliotheque -->
             <article class="flex flex-col gap-1 rounded-2xl border border-slate-200 bg-white p-6 shadow-md">
                 <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="<?php echo $base; ?>/musics/<?php echo $music['id_musique']; ?>"><?php echo htmlspecialchars($music['titre']); ?></a></h2>
                 <p class="text-[13.6px] text-slate-500">

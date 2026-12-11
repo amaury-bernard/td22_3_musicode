@@ -35,6 +35,12 @@ if($page == 'login'){
 }elseif($page == 'add-music'){
     $title = "Nouvelle musique";
     require 'controllers/addMusic.php';
+}elseif($page == 'music'){
+    $title = "Détails de la musique";
+    require 'controllers/music.php';
+}elseif($page == 'account'){
+    $title = "Mon compte";
+    require 'controllers/account.php';
 }else{
     http_response_code(404);
     echo 'Page introuvable';

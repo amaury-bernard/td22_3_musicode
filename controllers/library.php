@@ -3,7 +3,7 @@
 require 'models/musique.php';
 require 'models/bibliotheque.php';
 
-// Page réservée aux utilisateurs connectés
+//page reservee aux utilisateurs connectes
 if(!isset($_SESSION['user'])){
     header('Location: '.$base.'/login');
     exit;
@@ -37,7 +37,7 @@ if(!empty($_POST)){
         }
     }
 
-    // Redirection pour éviter le renvoi du formulaire au rafraîchissement
+    //redirection pour eviter le renvoi du formulaire au rafraichissement
     header('Location: '.$base.'/library');
     exit;
 }

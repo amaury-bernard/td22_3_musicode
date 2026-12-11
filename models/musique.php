@@ -6,7 +6,13 @@ function get_musics(){
     return $req->fetchAll(PDO::FETCH_ASSOC);
 }
 
-// 354 secondes => 05''54''
+function get_music($id_musique){
+    $db = getBdd();
+    $req = $db->prepare('SELECT * FROM musique WHERE id_musique = ?');
+    $req->execute(array($id_musique));
+    return $req->fetch(PDO::FETCH_ASSOC);
+}
+
 function format_duree($duree){
     $minutes = floor($duree / 60);
     $secondes = $duree % 60;

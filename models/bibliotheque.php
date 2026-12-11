@@ -1,6 +1,6 @@
 <?php
 
-// Musiques de la bibliothèque d'un utilisateur (table "collectionner")
+//musiques de la bibliothèque d'un utilisateur (table "collectionner")
 function get_library($id_utilisateur){
     $db = getBdd();
     $req = $db->prepare('SELECT m.*, c.note FROM musique m
@@ -18,7 +18,7 @@ function music_exists($id_musique){
     return $req->fetchColumn() > 0;
 }
 
-// INSERT IGNORE : pas d'erreur si la musique est déjà dans la bibliothèque
+// INSERT IGNORE : pas d'erreur si la musique est deja dans la bibliotheque
 function add_to_library($id_utilisateur, $id_musique){
     $db = getBdd();
     $req = $db->prepare('INSERT IGNORE INTO collectionner (id_utilisateur, id_musique) VALUES (?, ?)');

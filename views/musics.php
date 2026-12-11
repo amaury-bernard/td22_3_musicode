@@ -17,10 +17,10 @@
     <?php foreach($musics as $music): ?>
 
         <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-            <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="<?php echo $base; ?>/musics/<?php echo $music['id_musique']; ?>"><?php echo $music['titre']; ?></a></h2>
+            <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="<?php echo $base; ?>/musics/<?php echo $music['id_musique']; ?>"><?php echo htmlspecialchars($music['titre']); ?></a></h2>
             <p class="text-[13.6px] text-slate-500">
-                <?php echo $music['auteur']; ?>
-                <?php if(!empty($music['album'])): ?> · Album : <?php echo $music['album']; ?><?php endif; ?>
+                <?php echo htmlspecialchars($music['auteur']); ?>
+                <?php if(!empty($music['album'])): ?> · Album : <?php echo htmlspecialchars($music['album']); ?><?php endif; ?>
             </p>
             <p class="pt-2 text-xs text-slate-400">Durée : <?php echo format_duree($music['duree']); ?></p>
             <div class="mt-auto flex items-center justify-between gap-2 pt-3">
